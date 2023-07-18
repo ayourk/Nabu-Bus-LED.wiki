@@ -18,7 +18,7 @@ To convert from Gerbers with KiCAD 6.x, the stages of the process are as follows
 * LCSC (part number)
 * MPN (Manufacturer Part number)
 * Manufacturer
-fields.  These extra fields will need to be added later by editing one of the Footprints in the PCB (after Step #7 below).  This will help with building the BOM later.</li>
+fields.  These extra fields will need to be added to at least one of the schematic symbols by right clicking on any symbol and choosing <code>Properties...     E</code>.  This will help with building the BOM later.</li>
 <li>Run the Electrical Rules checker via <code>Inspect 🠖 Electrical Rules Checker</code> from within the Schematic.  Fix all of the issues as much as possible with Errors being the most important.</li>
 <li>Generate the PDF Schematic via <code>File 🠖 Plot... 🠖 Plot All Pages</code>.</li>
 <li>Generate PCB with <code>Tools 🠖 Update PCB from Schematic...</code>.  Click somewhere off to the side of the PCB sheet to set down all PCB component footprints.  Reorganize/move PCB Footprint locations according to how you see fit, that includes rotatons and mirror flips.  Try to keep in mind how traces will need to be routed.</li>
