@@ -1,4 +1,4 @@
-= KiCAD 6.0.x Workflow =
+= Create a PCB from Existing Gerbers in KiCAD and KiCAD 6.0.x Workflow =
 To convert from Gerbers with KiCAD 6.x, the stages of the process are as follows:
 <ol>
 <li>Load the Gerbers into KiCAD (<code>Tools 🠖 Gerber Viewer</code> and then <code>File 🠖 Open Zip Archive File...</code>) and convert them to a PCB project (<code>File 🠖 Export to PCB Editor...</code>). Save this project and use it a reference for the new project in #2 below.  This will allow you to copy/paste info between projects.  Not all PCB layers will be accessible if this is used as the main project.</li>
