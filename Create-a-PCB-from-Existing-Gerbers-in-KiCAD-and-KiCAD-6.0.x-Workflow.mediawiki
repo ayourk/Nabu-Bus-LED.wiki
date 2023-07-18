@@ -1,5 +1,5 @@
 = Create a PCB from Existing Gerbers in KiCAD and KiCAD 6.0.x Workflow =
-To convert from Gerbers with KiCAD 6.x, the stages of the process are as follows:
+To convert from Gerbers with KiCAD 6.x (Sample Gerbers <a href="https://github.com/ayourk/Nabu-Bus-LED/blob/main/NABUSignalMonitorV3.0.zip">here</a>), the stages of the process are as follows:
 <ol>
 <li>Load the Gerbers into KiCAD (<code>Tools 🠖 Gerber Viewer</code> and then <code>File 🠖 Open Zip Archive File...</code>) and convert them to a PCB project (<code>File 🠖 Export to PCB Editor...</code>). Save this project and use it a reference for the new project in #2 below.  This will allow you to copy/paste info between projects.  Not all PCB layers will be accessible if this is used as the main project.</li>
 <li><ol type="a"><li>Start a new blank Project called {Project_Name} (Example: Nabu-Bus-LED) and build a Schematic based on the Gerber project. Going forward, {Project_Name} will be used to represent the name of the project.  Substitute this for the actual project name.</li>
