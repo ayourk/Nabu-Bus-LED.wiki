@@ -11,7 +11,14 @@ To convert from Gerbers with KiCAD 6.x, the stages of the process are as follows
 <li>Download any custom PCB footprints (check DigiKey) and put them into a directory called {Project_Name}.pretty/ (1 footprint per file).  They will have the <code>.kicad_mod</code> file extension.  I personally think that KiCAD's Schematic library is better than the Footprint library.  If it is not a stock KiCAD footprint component, it should be stored here in the project.</li>
 <li>Download any custom 3D Models (check DigiKey) related to the footprints above into a directory called {Project_Name}.3dshapes/ (Either .step or .wrl).  Multiple 3D Models can be used per footprint/component.  If it is not a stock KiCAD 3D model, it should be stored here in the project.</li>
 <li>Make sure 3a and 3b are added to the Project specific paths via <code>Preferences 🠖 Manage Symbol Libraries...</code> and <code>Preferences 🠖 Manage Footprint Libraries...</code> respectively from within the Project window.  In the resulting dialog there are "Global Libraries" (the default tab) and "Project Specific Libraries".  Add custom project lib locations to the 2nd tab and make them relative to the project folder. Example: <code>${KIPRJMOD}/{Project_Name}.kicad_sym</code> and <code>${KIPRJMOD}/{Project_Name}.pretty</code>.</li></ol></li>
-<li>Assign PCB footprints in the Schematic via <code>Tools 🠖 Edit Symbol Fields...</code> as well as Datasheet (URL or local file in {Project_Name}/docs/), (part) Description, Digi-Key_PN, LCSC (part number), MPN (Manufacturer Part number), and Manufacturer fields.  This will help with building the BOM later.</li>
+<li>Assign PCB footprints in the Schematic via <code>Tools 🠖 Edit Symbol Fields...</code> as well as:
+* Datasheet (URL or local file in {Project_Name}/docs/)
+* (part) Description
+* Digi-Key_PN
+* LCSC (part number)
+* MPN (Manufacturer Part number)
+* Manufacturer
+fields.  These extra fields will need to be added later by editing one of the Footprints in the PCB (after Step #7 below).  This will help with building the BOM later.</li>
 <li>Run the Electrical Rules checker via <code>Inspect 🠖 Electrical Rules Checker</code> from within the Schematic.  Fix all of the issues as much as possible with Errors being the most important.</li>
 <li>Generate the PDF Schematic via <code>File 🠖 Plot... 🠖 Plot All Pages</code>.</li>
 <li>Generate PCB with <code>Tools 🠖 Update PCB from Schematic...</code>.  Click somewhere off to the side of the PCB sheet to set down all PCB component footprints.  Reorganize/move PCB Footprint locations according to how you see fit, that includes rotatons and mirror flips.  Try to keep in mind how traces will need to be routed.</li>
@@ -40,6 +47,7 @@ To convert from Gerbers with KiCAD 6.x, the stages of the process are as follows
 * {Project_Name}.3dshapes/ (custom 3D models used in PCB render)
 * {Project_Name}.pretty/ (custom footprints used in PCB)
 * {Project_Name}/jlcpcb/project.db (optional if not using JLCPCB plugin)
+* {Project_Name}/docs/ (optional, to store Datasheets with the project)
 * {Project_Name}.kicad_pcb
 * {Project_Name}.kicad_pro (main project file)
 * {Project_Name}.kicad_sch
