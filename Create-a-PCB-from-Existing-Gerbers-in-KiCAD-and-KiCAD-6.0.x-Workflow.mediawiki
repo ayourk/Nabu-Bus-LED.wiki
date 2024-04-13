@@ -10,7 +10,8 @@ To convert from Gerbers with KiCAD 6.x (sample Gerbers <a href="https://github.c
 <li><ol type="a"><li>Download any custom Schematic symbols (check DigiKey) as needed and then create a text file called {Project_Name}.kicad_sym with a text editor and put the contents of any custom KiCAD 6.x symbols into there.  If it is not a stock KiCAD schematic symbol, it should be stored here in the project.</li>
 <li>Download any custom PCB footprints (check DigiKey) and put them into a directory called {Project_Name}.pretty/ (1 footprint per file).  They will have the <code>.kicad_mod</code> file extension.  I personally think that KiCAD's Schematic library is better than the Footprint library.  If it is not a stock KiCAD footprint component, it should be stored here in the project.</li>
 <li>Download any custom 3D Models (check DigiKey) related to the footprints above into a directory called {Project_Name}.3dshapes/ (Either .step or .wrl).  Multiple 3D Models can be used per footprint/component.  If it is not a stock KiCAD 3D model, it should be stored here in the project.</li>
-<li>Make sure 3a and 3b are added to the Project specific paths via <code>Preferences 🠖 Manage Symbol Libraries...</code> and <code>Preferences 🠖 Manage Footprint Libraries...</code> respectively from within the Project window.  In the resulting dialog there are "Global Libraries" (the default tab) and "Project Specific Libraries".  Add custom project lib locations to the 2nd tab and make them relative to the project folder. Example: <code>${KIPRJMOD}/{Project_Name}.kicad_sym</code> and <code>${KIPRJMOD}/{Project_Name}.pretty</code>.</li></ol></li>
+<li>Make sure 3a and 3b are added to the Project specific paths via <code>Preferences 🠖 Manage Symbol Libraries...</code> and <code>Preferences 🠖 Manage Footprint Libraries...</code> respectively from within the Project window.  In the resulting dialog there are "Global Libraries" (the default tab) and "Project Specific Libraries".  Add custom project lib locations to the 2nd tab and make them relative to the project folder. Example: <code>${KIPRJMOD}/{Project_Name}.kicad_sym</code> and <code>${KIPRJMOD}/{Project_Name}.pretty</code>.</li>
+<li>If your project has LEDs in it (such as this one in the sample), you may want to consider using the <a href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-led-series-resistor">DigiKey LED Series Resistor Calculator</a> to make sure the resistors are the correct size for the LEDs you are using.</li></ol></li>
 <li>Assign PCB footprints in the Schematic via <code>Tools 🠖 Edit Symbol Fields...</code> as well as the following fields:
 * Datasheet (URL or local file in {Project_Name}/docs/)
 * (part) Description
@@ -18,7 +19,7 @@ To convert from Gerbers with KiCAD 6.x (sample Gerbers <a href="https://github.c
 * LCSC (part number)
 * MPN (Manufacturer Part number)
 * Manufacturer
-These extra fields will need to be added to at least one of the schematic symbols by right clicking on any symbol and choosing <code>Properties...     E</code>.  This will help with building the BOM later.</li>
+These extra fields will need to be added to at least one of the schematic symbols by right clicking on any symbol and choosing <code>Properties...     E</code>.  This will help with building the BOM (or iBOM) later.</li>
 <li>Run the Electrical Rules checker via <code>Inspect 🠖 Electrical Rules Checker</code> from within the Schematic.  Fix all of the issues as much as possible with Errors being the most important.</li>
 <li>Generate the PDF Schematic via <code>File 🠖 Plot... 🠖 Plot All Pages</code>.</li>
 <li>Generate PCB with <code>Tools 🠖 Update PCB from Schematic...</code>.  Click somewhere off to the side of the PCB sheet to set down all PCB component footprints.  Reorganize/move PCB Footprint locations according to how you see fit, that includes rotatons and mirror flips.  Try to keep in mind how traces will need to be routed.</li>
@@ -54,6 +55,8 @@ These extra fields will need to be added to at least one of the schematic symbol
 * {Project_Name}.kicad_sym (optional if no custom schematic symbols were used)
 * {Project_Name}.pdf (schematic plot)
 * {Project_Name}.png (PCB 3D render)
+* <span class="nowrap">fp-lib-table</span>
+* <span class="nowrap">sym-lib-table</span>
 The rest of the other KiCAD generated files can be ignored (this includes the gerbers, IMHO).</li>
 <li>Files to ignore (add to .gitignore, if desired, each on their own line):
 * <span class="nowrap">*~</span>
@@ -64,8 +67,6 @@ The rest of the other KiCAD generated files can be ignored (this includes the ge
 * <span class="nowrap">*.kicad_prl</span>
 * <span class="nowrap">_autosave*</span>
 * <span class="nowrap">fp-info-cache</span>
-* <span class="nowrap">fp-lib-table</span>
-* <span class="nowrap">sym-lib-table</span>
 * <span class="nowrap">*.gbr</span>
 * <span class="nowrap">*.drl</span>
 * <span class="nowrap">jlcpcb/gerber/*</span>
