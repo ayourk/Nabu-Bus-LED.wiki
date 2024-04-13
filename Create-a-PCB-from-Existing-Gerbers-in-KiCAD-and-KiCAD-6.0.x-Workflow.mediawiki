@@ -42,7 +42,7 @@ These extra fields will need to be added to at least one of the schematic symbol
 <li>Generate the Component position files via <code>File 🠖 Fabrication Outputs 🠖 Component Placement (.pos)...</code>. Be sure to follow your fab house requirements.</li>
 <li>Generate picture of PCB 3D render.  From the PCB window, <code>View 🠖 3D Viewer</code>.  Once within the 3D Viewer adjust the view however you wish (zoom, orthographic, rotation, etc) and then <code>File 🠖 Export Current View as PNG...</code>; Save as {Project_Name}.png in the project folder.</li></ol></li>
 <li>(Optional) Prepare your project to be shared on Github or the like.</li>
-<ol type="a"><li>Create your Github repo on Github's website. (Optional) Open up the repo and go into <img src="https://github.com/ayourk/Nabu-Bus-LED/assets/7764666/e39f0069-c51c-4b94-aba0-b06ca0019712" /><br /> <code>Github Repo Settings</code> to set the <code>Social preview</code> to the PCB Render above.</li>
+<ol type="a"><li>Create your Github repo on Github's website. (Optional) Open up the repo and go into <img src="https://github.com/ayourk/Nabu-Bus-LED/assets/7764666/e39f0069-c51c-4b94-aba0-b06ca0019712" /><br /> <code>Github Repo Settings</code> to set the <code>Social preview</code> to the PCB 3D render above.</li>
 <li>Check out your recently created repo via SSH to a folder of your choosing on your local computer.  Issue all <code>git</code> commands from this folder.</li>
 <li><code>git add</code> the following files:
 * {Project_Name}.3dshapes/ (custom 3D models used in PCB render)
