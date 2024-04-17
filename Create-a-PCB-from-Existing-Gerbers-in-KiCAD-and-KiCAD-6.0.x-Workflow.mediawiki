@@ -16,6 +16,7 @@ To convert from Gerbers with KiCAD 6.x (sample Gerbers <a href="https://github.c
 * Datasheet (URL or local file in {Project_Name}/docs/)
 * (part) Description
 * Digi-Key_PN
+* Mouser_PN
 * LCSC (part number)
 * MPN (Manufacturer Part number)
 * Manufacturer
